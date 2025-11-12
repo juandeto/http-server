@@ -5,9 +5,23 @@ console.log('Logs from your program will appear here!');
 
 // TODO: Uncomment the code below to pass the first stage
 const server = net.createServer((socket) => {
-  socket.on('close', () => {
-    socket.end();
-  });
+  console.log('Conexion recibida');
+
+  const response =
+    'HTTP/1.1 200 OK\r\n' +
+    'Content-Length: 5\r\n' +
+    'Content-Type: text/plain\r\n' +
+    '\r\n' +
+    'Hola!\n';
+
+  socket.write(response);
+  socket.end();
 });
 
-server.listen(4221, 'localhost');
+server.on('error', (err) => {
+  throw err;
+});
+
+server.listen(4221, 'localhost', () => {
+  console.log('Listening on por 4221');
+});
